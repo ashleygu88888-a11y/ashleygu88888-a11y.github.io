@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AshleyGu · 作品集</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<style>
+  :root{
+    --bg:#F2F1ED; --paper:#FBFAF7; --ink:#1A1A18; --ink2:#3C3B37; --muted:#8B8981;
+    --line:#DDDAD2; --pink:#E7A0B6; --green:#2E6B4F; --orange:#E4642B; --navy:#1F3B60;
+    --blue:#2E5FA8; --yellow:#E6A72B; --black:#1A1A1A; --red:#D7443A;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg); color:var(--ink); font-family:"Helvetica Neue",Helvetica,"PingFang SC","Microsoft YaHei",sans-serif; line-height:1.9; -webkit-font-smoothing:antialiased;}
+
+  /* 极简顶栏 */
+  header{position:absolute; top:0; left:0; right:0; z-index:50; display:flex; align-items:center; justify-content:space-between; padding:26px clamp(22px,5vw,64px); font-size:12px; letter-spacing:2px;}
+  header .logo{font-weight:700; font-size:15px; letter-spacing:0;}
+  header .mid{color:var(--muted);}
+  header .about{text-decoration:none; color:var(--ink); border-bottom:1px solid var(--ink); padding-bottom:2px;}
+  header .about:hover{color:var(--red); border-color:var(--red);}
+  @media(max-width:720px){ header .mid{display:none;} }
+
+  /* Hero */
+  .hero{position:relative; min-height:100vh; background:var(--bg); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:100px 24px 70px; overflow:hidden;}
+  .hero .kicker{font-size:11px; letter-spacing:5px; color:var(--muted); margin-bottom:28px; text-transform:uppercase;}
+  .hero h1{font-size:clamp(38px,7.4vw,104px); font-weight:600; line-height:1.14; letter-spacing:-3px; text-align:center; max-width:1100px;}
+  .hero h1 .thin{font-weight:300;}
+  .hero .sub{font-size:13px; letter-spacing:3px; color:var(--muted); margin-top:26px;}
+
+  /* 彩色书脊导航 */
+  .shelf{display:flex; align-items:flex-end; justify-content:center; gap:clamp(6px,1.1vw,14px); height:320px; margin-top:56px; perspective:900px;}
+  .spine{position:relative; width:clamp(38px,5.4vw,64px); height:var(--h); background:var(--c); text-decoration:none; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; padding-top:20px; transform:rotate(var(--r)); box-shadow:5px 8px 16px rgba(0,0,0,.14), inset -4px 0 0 rgba(0,0,0,.10); transition:transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s; flex-shrink:0;}
+  .spine::before{content:''; position:absolute; top:0; left:0; right:0; height:5px; background:rgba(0,0,0,.16);}
+  .spine::after{content:''; position:absolute; bottom:0; left:0; right:0; height:4px; background:rgba(0,0,0,.12);}
+  .spine .num{font-size:10px; letter-spacing:1px; color:rgba(0,0,0,.55); margin-bottom:14px; font-weight:700;}
+  .spine .txt{writing-mode:vertical-rl; font-size:clamp(12px,1.15vw,15px); letter-spacing:4px; color:rgba(0,0,0,.82); font-weight:600;}
+  .spine.light .num,.spine.light .txt{color:rgba(255,255,255,.92);}
+  .spine.site .num{color:rgba(255,255,255,.95); font-size:13px;}
+  .spine.site::before{height:7px; background:repeating-linear-gradient(90deg, rgba(255,255,255,.45) 0 5px, transparent 5px 10px);}
+  .spine:hover{transform:translateY(-20px) rotate(0deg) scale(1.04); box-shadow:8px 16px 28px rgba(0,0,0,.22), inset -4px 0 0 rgba(0,0,0,.10); z-index:5;}
+  .spine:focus-visible{outline:3px solid var(--ink); outline-offset:4px;}
+  .shelf-hint{font-size:11px; letter-spacing:3px; color:var(--muted); margin-top:40px;}
+  @media(max-width:720px){ .shelf{height:250px; flex-wrap:wrap; gap:10px;} .spine{width:44px;} }
+
+  /* 正文 */
+  .wrap{max-width:900px; margin:0 auto; padding:0 clamp(22px,5vw,40px);}
+  section{padding:clamp(70px,10vw,120px) 0 10px; position:relative;}
+  .sec-mark{position:absolute; top:44px; right:0; font-size:clamp(90px,16vw,190px); font-weight:700; color:var(--line); line-height:1; z-index:0; pointer-events:none; letter-spacing:-8px;}
+  .sec-inner{position:relative; z-index:1;}
+  .sec-tag{font-size:11px; letter-spacing:4px; color:var(--red); margin-bottom:12px; text-transform:uppercase; font-weight:700;}
+  section h2{font-size:clamp(28px,4.6vw,48px); font-weight:600; letter-spacing:-1.5px; line-height:1.35; margin-bottom:12px;}
+  .sec-rule{height:2px; background:var(--ink); width:64px; margin:26px 0 38px;}
+  h3{font-size:clamp(19px,2.4vw,24px); font-weight:600; margin:44px 0 16px; line-height:1.5; display:flex; align-items:center; gap:14px;}
+  h3::before{content:''; width:14px; height:14px; background:var(--green); flex-shrink:0;}
+  h3.o::before{background:var(--orange);} h3.r::before{background:var(--red);} h3.b::before{background:var(--blue);}
+  p{font-size:16px; color:var(--ink2); margin:0 0 18px; line-height:2.05; text-align:justify;}
+  strong{color:var(--ink);}
+  .link-box{margin:6px 0 30px; padding:20px; background:var(--paper); border:1px solid var(--line); text-align:center;}
+  .link-box .lb-tag{font-size:11px; letter-spacing:3px; color:var(--muted); font-weight:700; margin-bottom:12px;}
+  .site-link{display:inline-flex; align-items:center; gap:8px; font-size:14px; font-weight:600; text-decoration:none; color:var(--green); background:transparent; border:1px solid var(--green); padding:8px 16px; letter-spacing:.5px;}
+  .site-link .arrow{font-size:16px; line-height:1;}
+  .site-link:hover{background:var(--green); color:#fff;}
+  .link-box .lb-url{font-size:11px; color:var(--muted); margin-top:12px; word-break:break-all;}
+
+  figure{margin:36px 0 46px;}
+  figure .frame{background:var(--paper); border:1px solid var(--line); padding:14px;}
+  figure img{display:block; width:100%; height:auto;}
+  figcaption{font-size:12px; color:var(--muted); text-align:center; margin-top:12px; letter-spacing:.5px;}
+  figcaption b{color:var(--ink2);}
+  .fig-row{display:grid; grid-template-columns:1fr 1fr; gap:18px;}
+  .fig-stack{display:flex; flex-direction:column; align-items:center; gap:34px;}
+  .fig-stack figure{width:100%; max-width:640px; margin:0;}
+  @media(max-width:700px){ .fig-row{grid-template-columns:1fr;} }
+
+  .phase-list{border-left:2px solid var(--line); padding-left:26px; margin:28px 0 10px;}
+  .phase{position:relative; margin-bottom:26px;}
+  .phase::before{content:''; position:absolute; left:-33px; top:9px; width:12px; height:12px; border-radius:50%; background:var(--bg); border:3px solid var(--green);}
+  .phase:nth-child(2)::before{border-color:var(--orange);} .phase:nth-child(3)::before{border-color:var(--blue);}
+  .phase .pt{font-size:12px; letter-spacing:2px; color:var(--red); font-weight:700;}
+  .phase .ph{font-size:19px; font-weight:600; margin:3px 0 6px;}
+
+  .declaration{background:var(--paper); border:1px solid var(--line); border-top:5px solid var(--green); padding:28px 30px; margin:24px 0;}
+  .declaration h4{font-size:16px; margin-bottom:10px;}
+  .declaration p{font-size:14px; margin-bottom:14px;}
+  .declaration p:last-child{margin-bottom:0;}
+  .refs{font-size:13px; color:var(--ink2); padding-left:22px;}
+  .refs li{margin-bottom:12px; line-height:1.75;}
+
+  footer{margin-top:90px; background:var(--ink); color:#B9B6AD; padding:36px 24px; text-align:center; font-size:11px; letter-spacing:3px;}
+
+  .reveal{opacity:0; transform:translateY(24px); transition:opacity .75s ease,transform .75s ease;}
+  .reveal.on{opacity:1; transform:none;}
+
+  @media print{
+    header{position:static;} .shelf,.shelf-hint,.scroll-hint{display:none;}
+    .hero{min-height:auto; padding:60px 24px;} .reveal{opacity:1;transform:none;}
+    section{page-break-inside:avoid; padding-top:40px;} figure{page-break-inside:avoid;}
+    body{background:#fff;} .sec-mark{color:#EEE;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo"> AshleyGu</div>
+  <div class="mid">作品集 · E-PORTFOLIO 2026</div>
+  <a class="about" href="#s6">关于</a>
+</header>
+
+<div class="hero">
+  <h1>在 AI 时代，<br><span class="thin">做人与系统的“连接器”</span></h1>
+  <div class="sub">点击书脊 · 进入章节 ／ 直达网站</div>
+
+  <nav class="shelf" aria-label="章节导航">
+    <a class="spine" href="#s1" style="--c:var(--pink);--h:206px;--r:-4deg"><span class="num">01</span><span class="txt">个人画像</span></a>
+    <a class="spine" href="#s2" style="--c:var(--green);--h:246px;--r:2deg"><span class="num">02</span><span class="txt">技术深潜</span></a>
+    <a class="spine light" href="#s3" style="--c:var(--orange);--h:224px;--r:-2deg"><span class="num">03</span><span class="txt">福祉设计</span></a>
+    <a class="spine light" href="#s4" style="--c:var(--navy);--h:272px;--r:3deg"><span class="num">04</span><span class="txt">反思路线</span></a>
+    <a class="spine" href="#s5" style="--c:var(--yellow);--h:198px;--r:-3deg"><span class="num">05</span><span class="txt">参考文献</span></a>
+    <a class="spine light" href="#s6" style="--c:var(--black);--h:236px;--r:2deg"><span class="num">06</span><span class="txt">AI 声明</span></a>
+    <a class="spine light site" href="https://ghvcf.github.io/3/" target="_blank" rel="noopener" title="打开 JobBridge 网站" style="--c:var(--red);--h:258px;--r:-2deg"><span class="num">↗</span><span class="txt">职桥网站</span></a>
+  </nav>
+  <div class="shelf-hint">↓ 向 下 翻 阅 ↓</div>
+</div>
+
+<div class="wrap">
+
+<section id="s1" class="reveal">
+  <div class="sec-mark">01</div>
+  <div class="sec-inner">
+    <div class="sec-tag">Profile · 个人画像</div>
+    <h2>个人职业画像与<br>未来工作哲学</h2>
+    <div class="sec-rule"></div>
+    <p>本科读人力资源的时候，我对招聘的理解是：要仔细看简历，和候选人深入沟通，了解他对这份工作的想法，然后综合评判这个人到底适不适合。</p>
+    <p>后来去企业实习，真正坐在招聘的工位上，才发现日常操作不是那样的。我每天同时开着三个招聘平台，为了从海量简历里挑人，我会把岗位描述（JD）和简历一起喂给大模型，让 AI 先给简历打个 1 到 10 分，然后再按 AI 给的排序，去挨个约面试。那时候我觉得 AI 挺有用，至少帮我们省了初步筛选的力气。</p>
+    <p>等到我自己变成在香港找工作的内地硕士生，感受就完全不一样了。每天刷来刷去就那几家公司的岗位，投出去的简历也不知道被什么标准筛过，信息很碎，心里确实焦虑。同样是被 AI 筛选，坐在工位上和坐在家里，我的感受完全是两回事。</p>
+    <p>带着这份焦虑，在本学期的一门课上，我写下了关于"求职辅助工具"的计划书，并得到了老师的鼓励。随后在另一门课需要做落地实践时，面对多个构思的选题接连遇阻，我果断拿出了这个想法。在再次获得支持后，我主动担任组长，主导团队将"职桥 JobBridge"从概念变成了真实的网页——一个用 AI 帮内地生解析 JD、翻译职场术语的工具。而这个学期前沿技术相关的理论学习，又给了我更宏观的视角去重新审视我们的作品。这种"构想—落地—理论复盘"的高密度闭环，让我真正意识到：我关心的不是"AI 能不能筛简历"，而是在追求效率的技术流程中，人是否被当作了有感受的主体，而不是冰冷的数据。</p>
+    <div class="fig-row">
+      <figure><div class="frame"><img src="images/01_个人职业画像.png" alt="个人职业画像"></div><figcaption><b>图 01</b>　个人职业画像：双身份视角与"连接器"定位</figcaption></figure>
+      <figure><div class="frame"><img src="images/02_能力雷达图.png" alt="能力雷达图"></div><figcaption><b>图 02</b>　能力雷达：数字化技能 × 人性化技能</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="s2" class="reveal">
+  <div class="sec-mark">02</div>
+  <div class="sec-inner">
+    <div class="sec-tag">Technology · 技术深潜</div>
+    <h2>前沿科技深度剖析<br>与工作重塑研究</h2>
+    <div class="sec-rule"></div>
+    <h3>1. 技术的介入：从人工筛选到"AI 一键打分"</h3>
+    <p>生成式 AI 正在深刻重塑招聘与求职的工作流。在 HR 端，起初面对海量简历，我是人工一份份查阅、综合评估的。但很快，带教前辈教了我一套"高效办法"：直接把简历下载下来，连同 JD 和岗位要求一起复制到 AI 大模型里，让 AI 直接给出 1-10 分的评估，并按照分数高低排序。HR 后续的工作，变成了只看排在前面的人。技术确实解决了"看不过来"的问题，但也把非标准化的"人岗匹配"变成了机械的"代码打分"。</p>
+    <figure><div class="frame"><img src="images/03_HR端工作流重构对比图.png" alt="HR端工作流重构对比图"></div><figcaption><b>图 03</b>　HR 端工作流重构：传统人工筛选 vs AI 一键打分排序</figcaption></figure>
+    <h3 class="o">2. 求职者的处境：在算法黑箱前迷失</h3>
+    <p>但当我切换回求职者身份时，我体会到的是另一种极端：信息碎片化、渠道分散，而且投出去的简历不知道被什么标准筛选，极易石沉大海。这就导致了严重的错位：HR 端因为 AI 的介入越来越追求效率，而求职端却因为不了解 AI 的筛选逻辑而越来越焦虑。很多企业用 AI 筛选简历，但并没有告诉候选人他们到底输在了哪里。</p>
+    <p>这种焦虑其实不只是我有。在港内地硕士生找工作，信息零散、渠道分散是大家普遍碰到的难处，投出去没回音带来的自我怀疑也很常见。看到这些我才意识到，我做的这个网站回应的不是我一个人的感受，是一个真实的需求。</p>
+    <p>这些也是在工作里慢慢意识到的：现实是，公司不会为了招聘专门做一个自己的模型，我们用的一直是现成的工具。所以变化不是多了几种新岗位，而是做招聘的这个人要会的东西变了。以前只要会看简历、会跟人聊就够了，现在还得看得懂 AI 那个分是怎么打出来的、什么时候不能全信它，分数卡在中间的人要自己再打开认真看一遍，被筛掉的人问起来也得能说清楚为什么。这些没人专门教，都是上手之后一点点补上的。</p>
+    <h3 class="r">3. 双向破局：JobBridge 的实践</h3>
+    <p>为了弥合这种信息差，我发起并在团队中推动了"职桥 JobBridge"的设计。它并没有去"反制" AI，而是试图把机器语言翻译成人话。通过一键提取 JD 核心词、释义香港职场术语、识别隐性偏好，它帮求职者看懂了企业的真实要求，知道了自己该根据什么去修改简历。</p>
+    <figure><div class="frame"><img src="images/04_JobBridge界面实录.png" alt="JobBridge 界面实录"></div><figcaption><b>图 04</b>　JobBridge 界面实录（团队项目，本人负责构思与网站设计）</figcaption></figure>
+    <div class="link-box">
+      <div class="lb-tag">PROJECT LINK · 职桥 JobBridge</div>
+      <a class="site-link" href="https://ghvcf.github.io/3/" target="_blank" rel="noopener">点击查看 JobBridge 网页 <span class="arrow">↗</span></a>
+      <div class="lb-url">https://ghvcf.github.io/3/</div>
+    </div>
+    <p>这不仅是功能的实现，更是对求职者掌控感的修复。把 HR 端模糊的"筛选密码"，变成了求职者看得懂、用得上的信息，从而降低盲投带来的焦虑。</p>
+  </div>
+</section>
+
+<section id="s3" class="reveal">
+  <div class="sec-mark">03</div>
+  <div class="sec-inner">
+    <div class="sec-tag">Wellbeing · 福祉设计</div>
+    <h2>未来工作场所环境与<br>员工福祉创新设计</h2>
+    <div class="sec-rule"></div>
+    <h3 class="b">1. 痛点识别：AI 筛选带来的"心理盲区"</h3>
+    <p>在招聘端，AI 一键打分固然提高了效率，但在求职端，这种"黑箱筛选"极大地损害了候选人的心理体验。当求职者投出简历却石沉大海时，往往会产生强烈的自我怀疑。这种由于技术不透明带来的"信息剥夺感"，不仅增加了心理焦虑，长远来看，也会损害企业的雇主品牌。</p>
+    <h3>2. 设计思维介入：重塑求职体验的福祉机制</h3>
+    <p>结合我过往的活动策划经验，我深知人在一个流程中的"体验感"极其重要。找工作本身就是一个高压流程，如果在资源有限、企业无法大幅改变现有招聘流程的情况下，我们可以通过工具和机制的设计，把"被动等待"变成"主动诊断"。</p>
+    <p><strong>机制创新：求职端的"AI 匹配诊断报告"</strong></p>
+    <p>在类似 JobBridge 这样的工具中，不仅提供解析，还可以增加一个"诊断"功能。当求职者用 AI 解析完 JD 后，系统能直接、直观地给出一个对比："你的简历与该岗位的匹配度为 60%，技能缺口是：Excel、粤语。"这样一来，即便求职者没有拿到面试，他也能获得清晰的行动反馈。把人从"我为什么被拒"的焦虑泥潭中拉出来，转变为"我知道下一步该补什么"的掌控感。</p>
+    <div class="fig-stack">
+      <figure><div class="frame"><img src="images/05_AI匹配诊断报告原型草图.png" alt="AI匹配诊断报告原型草图"></div><figcaption><b>图 05</b>　"AI 匹配诊断报告"界面实录</figcaption></figure>
+      <figure><div class="frame"><img src="images/06_福祉机制流程图.png" alt="福祉机制流程图"></div><figcaption><b>图 06</b>　福祉机制流程：从被动等待到主动诊断</figcaption></figure>
+    </div>
+    <p>这套东西对招聘那边也有好处：候选人来之前就大概知道自己差在哪，能照着去改简历；HR 不用一遍遍解释为什么没选上，约来的人也更对得上岗位。不过要说清楚，JobBridge 本身还是面向求职端的工具，它并不去改造招聘方的流程。省下来的是双方的时间，也少了那些错配。</p>
+    <p>技术不应该只是加速淘汰的机器，更应该成为帮助人成长的工具。通过产品机制的设计，让 AI 时代的求职多一点透明度，少一点焦虑。</p>
+  </div>
+</section>
+
+<section id="s4" class="reveal">
+  <div class="sec-mark">04</div>
+  <div class="sec-inner">
+    <div class="sec-tag">Reflection · 反思与路线</div>
+    <h2>学期学习反思历程<br>与未来行动路线图</h2>
+    <div class="sec-rule"></div>
+    <p>这一节我用 Gibbs 的反思循环来回看这学期：先把发生的事说清楚，回到当时的感受，再分辨哪些做法真的起了作用、哪些其实帮倒忙，接着往深里想为什么会这样，最后落到结论和接下来打算怎么做。</p>
+    <h3>1. 认知的转变：在现实的打磨中褪去理想主义</h3>
+    <p>这学期最大的收获，是我在一个学期内走完了一个"产生想法 → 写计划书争取资源 → 组建团队落地 → 结合理论重新复盘"的完整闭环。从最初作为 HR 实习生感受到的 AI 效率，到自己作为求职者经历的焦虑，我没有停留在抱怨里，而是主动写下了计划书；面对其他实践课构思的选题接连遇阻，我顺势抛出这个想法，最终担任组长带队做出了 JobBridge。</p>
+    <p>做这个东西的时候，我顺势回头梳理了之前的经历，也在实习里慢慢意识到：要求企业为了"候选人体验"去额外增加成本，是不切实际的。大多数企业最看重的是招聘效率。比起空谈体验，我更想找到一种能兼顾企业效率和求职者心理感受的折中方案：通过工具帮求职者自我诊断，而不是要求企业改变流程。</p>
+    <figure><div class="frame"><img src="images/07_项目孵化与认知迭代时间轴.png" alt="项目孵化与认知迭代时间轴"></div><figcaption><b>图 07</b>　JobBridge 项目孵化与认知迭代时间轴</figcaption></figure>
+    <h3 class="o">2. 反思历程：从痛点中寻找行动契机</h3>
+    <p>回顾这学期的反思，我经历了从"作为 HR 的高效感"，到"作为求职者的无力感"，再到"作为项目设计者的破局感"。我发现问题的核心不是 AI 算法有多冷酷，而是人才供需两端的信息不对称。我也想过大系统，但真往下推就知道不现实：做起来太麻烦，凭我一个人、又不是专业的学生，根本做不出来；就算让公司去做，也要花钱、花时间、花精力。所以我不再往那个方向使劲，而是开始琢磨用轻量化的方式，先解决一个具体的痛点，比如用无代码搭一个小工具。</p>
+    <h3 class="r">3. 未来 1-2 年职业适应性战略路线图</h3>
+    <p>结合我的 HR 背景、实习经验和策划兴趣，我制定了以下行动路线：</p>
+    <div class="phase-list">
+      <div class="phase"><div class="pt">短期 · 0–6 个月：真实测试与产品迭代</div><div class="ph">让产品接受真实检验</div><p>与其盲目去社交平台碰运气，我计划利用我的人脉，找两拨人做深度测试：一波是我做招聘的同事、同学，了解企业端真正看重简历里的什么；另一波是找工作的港硕同学，看他们使用 JobBridge 时能否真的看懂并修改简历。我会根据这些真实反馈，继续优化产品。</p></div>
+      <div class="phase"><div class="pt">中期 · 6–12 个月：深耕 HR 实务，积累组织经验</div><div class="ph">从执行者到懂业务的 HR</div><p>进入企业从事招聘或 HRBP 岗位。在实际工作中，我会主动去摸索：怎么在不增加企业太多额外成本的前提下，优化一下新员工入职的流程，或者尝试用 AI 工具提升繁琐环节的效率，让自己从一个"执行者"变成"懂业务优化的 HR"。</p></div>
+      <div class="phase"><div class="pt">长期 · 1–2 年：成为懂技术、懂人的"数字化 HR"</div><div class="ph">把体验设计融进系统流程</div><p>希望未来能参与企业的 HR 数字化系统落地，或者做雇主品牌相关的策划。用数据说话的同时，也把求职体验的设计融进去，让系统流程更顺畅，也让候选人在还没入职之前，就对这家公司多一点信任。</p></div>
+    </div>
+    <figure><div class="frame"><img src="images/08_1-2年职业路线图.png" alt="1-2年职业路线图"></div><figcaption><b>图 08</b>　1–2 年职业适应性战略路线图</figcaption></figure>
+  </div>
+</section>
+
+<section id="s5" class="reveal">
+  <div class="sec-mark">05</div>
+  <div class="sec-inner">
+    <div class="sec-tag">References · 参考文献</div>
+    <h2>参考文献</h2>
+    <div class="sec-rule"></div>
+    <ol class="refs">
+      <li>Ajzen, I. (1991). The theory of planned behavior. <i>Organizational Behavior and Human Decision Processes, 50</i>(2), 179–211.</li>
+      <li>Waytz, A., Epley, N., &amp; Cacioppo, J. T. (2010). Social cognition unbound: Insights into anthropomorphism and dehumanization. <i>Current Directions in Psychological Science, 19</i>(1), 58–62.</li>
+      <li>Li, X., &amp; Jung, J. (2023). Career concerns and needs of mainland Chinese master's students in Hong Kong. <i>Asia Pacific Journal of Education, 43</i>(2), 335–349.</li>
+      <li>Chan, A. K. W., &amp; Chen, X. (2024). Study-to-work transitions of students-turned-migrants: Ongoing struggles of mainland Chinese graduates in Hong Kong. <i>Higher Education, 88</i>(1), 243–258.</li>
+      <li>陈佩儿, 黄晓星. (2019). 留港工作内地人士流动中的社会网络建构. <i>当代港澳研究</i>, (1), 81–103.</li>
+      <li>香港入境事务处. (2026a). 非本地毕业生留港/回港就业安排 (IANG) 获批统计.</li>
+      <li>郭智芳, 李强. (2025). 求职自我效能感在个体因素与就业焦虑关系中的中介作用. <i>河南大学学报(社会科学版)</i>, (3), 122–127.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="s6" class="reveal">
+  <div class="sec-mark">06</div>
+  <div class="sec-inner">
+    <div class="sec-tag">Statement · AI 声明</div>
+    <h2>学术规范与<br>AI 使用声明</h2>
+    <div class="sec-rule"></div>
+    <div class="declaration">
+      <h4>原创声明</h4>
+      <p>本作品集所用的"职桥 JobBridge"项目案例，最初由本人提出构想（曾撰写计划书并获前期课程老师肯定），并在本学期另一门课程的小组项目中作为组长及核心成员推动落地（本人主要负责科技融合方案的构思、网站设计与部分文字撰写）。本学期的前沿课程给了我重新审视该项目的理论视角。本作品集重点呈现的是本人基于该项目的独立反思与未来规划。</p>
+      <h4>生成式 AI 使用声明</h4>
+      <p>在本次 ePortfolio 的制作过程中，本人使用了生成式 AI 工具，主要用于文章结构梳理和语言表达的润色。作品集中的所有核心观点、实习经历观察、JobBridge 项目背景及个人职业规划均为本人独立产出。人机协作的边界清晰，符合学术诚信规范。</p>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<footer>AshleyGu · 2026</footer>
+
+<script>
+  const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}});},{threshold:0.06});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
